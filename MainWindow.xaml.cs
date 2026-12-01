@@ -55,25 +55,6 @@ public partial class MainWindow : Window
         _initializingUi = false;
     }
 
-    private void PanelTop_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-    {
-        if (e.ChangedButton != MouseButton.Left) return;
-        if (e.ClickCount == 2)
-        {
-            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
-            return;
-        }
-
-        try
-        {
-            DragMove();
-        }
-        catch (InvalidOperationException)
-        {
-            // 鼠标在拖动开始前已释放时无需处理。
-        }
-    }
-
     private void BtnWindowMinimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
     private void BtnWindowMaximize_Click(object sender, RoutedEventArgs e) =>
@@ -126,16 +107,16 @@ public partial class MainWindow : Window
         DgvOperators.Columns.Clear();
         DgvOperators.CanUserSortColumns = true;
         DgvOperators.Columns.Add(CreateGridColumn("操作员  ↕", nameof(OperatorGridRow.OperatorName), nameof(OperatorGridRow.OperatorName), new DataGridLength(1, DataGridLengthUnitType.Star), false));
-        DgvOperators.Columns.Add(CreateGridColumn("有效工时(分)  ↕", nameof(OperatorGridRow.EffectiveMinutes), nameof(OperatorGridRow.EffectiveMinutesValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
-        DgvOperators.Columns.Add(CreateGridColumn("实际工时(分)  ↕", nameof(OperatorGridRow.ActualMinutes), nameof(OperatorGridRow.ActualMinutesValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
+        DgvOperators.Columns.Add(CreateGridColumn("有效工时(小时)  ↕", nameof(OperatorGridRow.EffectiveMinutes), nameof(OperatorGridRow.EffectiveMinutesValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
+        DgvOperators.Columns.Add(CreateGridColumn("实际工时(小时)  ↕", nameof(OperatorGridRow.ActualMinutes), nameof(OperatorGridRow.ActualMinutesValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
         DgvOperators.Columns.Add(CreateGridColumn("OEE  ↕", nameof(OperatorGridRow.Oee), nameof(OperatorGridRow.OeeValue), new DataGridLength(88), true));
         DgvOperators.Columns.Add(CreateGridColumn("产出贡献占比  ↕", nameof(OperatorGridRow.Contribution), nameof(OperatorGridRow.ContributionValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
 
         DgvMonths.Columns.Clear();
         DgvMonths.CanUserSortColumns = true;
         DgvMonths.Columns.Add(CreateGridColumn("月份  ↕", nameof(MonthGridRow.MonthKey), nameof(MonthGridRow.MonthKey), new DataGridLength(100), false));
-        DgvMonths.Columns.Add(CreateGridColumn("总有效工时(分)  ↕", nameof(MonthGridRow.TotalEffective), nameof(MonthGridRow.TotalEffectiveValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
-        DgvMonths.Columns.Add(CreateGridColumn("总实际工时(分)  ↕", nameof(MonthGridRow.TotalActual), nameof(MonthGridRow.TotalActualValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
+        DgvMonths.Columns.Add(CreateGridColumn("总有效工时(小时)  ↕", nameof(MonthGridRow.TotalEffective), nameof(MonthGridRow.TotalEffectiveValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
+        DgvMonths.Columns.Add(CreateGridColumn("总实际工时(小时)  ↕", nameof(MonthGridRow.TotalActual), nameof(MonthGridRow.TotalActualValue), new DataGridLength(1, DataGridLengthUnitType.Star), true));
         DgvMonths.Columns.Add(CreateGridColumn("OEE  ↕", nameof(MonthGridRow.Oee), nameof(MonthGridRow.OeeValue), new DataGridLength(100), true));
     }
 
@@ -720,7 +701,7 @@ public partial class MainWindow : Window
 
         var tableRecords = repo.LoadRecordsForMonths(new HashSet<string> { tableMonth! });
         double avg = PerformanceAggregator.AverageEffectiveMinutesPerOperator(tableRecords);
-        string avgLabel = $"平均有效工时：{PerformanceAggregator.FormatMinutes(avg)} 分（总有效÷人数）";
+        string avgLabel = $"平均有效工时：{PerformanceAggregator.FormatHours(avg)} 小时（总有效÷人数）";
         var fullStats = PerformanceAggregator.AggregateByOperator(tableRecords).ToList();
         double totalEffective = tableRecords.Sum(r => r.TestTimeMinutes);
         double totalActual = tableRecords.Sum(r => r.ActualTimeMinutes);
@@ -884,8 +865,8 @@ public partial class MainWindow : Window
                     ActualMinutesValue = r.ActualMinutes,
                     OeeValue = r.Oee,
                     ContributionValue = r.ContributionRatio,
-                    EffectiveMinutes = PerformanceAggregator.FormatMinutes(r.EffectiveMinutes),
-                    ActualMinutes = PerformanceAggregator.FormatMinutes(r.ActualMinutes),
+                    EffectiveMinutes = PerformanceAggregator.FormatHours(r.EffectiveMinutes),
+                    ActualMinutes = PerformanceAggregator.FormatHours(r.ActualMinutes),
                     Oee = PerformanceAggregator.FormatOee(r.Oee),
                     Contribution = PerformanceAggregator.FormatPercent(r.ContributionRatio)
                 });
@@ -908,8 +889,8 @@ public partial class MainWindow : Window
                 TotalEffectiveValue = r.TotalEffectiveMinutes,
                 TotalActualValue = r.TotalActualMinutes,
                 OeeValue = r.Oee,
-                TotalEffective = PerformanceAggregator.FormatMinutes(r.TotalEffectiveMinutes),
-                TotalActual = PerformanceAggregator.FormatMinutes(r.TotalActualMinutes),
+                TotalEffective = PerformanceAggregator.FormatHours(r.TotalEffectiveMinutes),
+                TotalActual = PerformanceAggregator.FormatHours(r.TotalActualMinutes),
                 Oee = PerformanceAggregator.FormatOee(r.Oee)
             });
         }
@@ -1026,7 +1007,7 @@ public partial class MainWindow : Window
         {
             Key = yMinutesKey,
             Position = AxisPosition.Left,
-            Title = "工时（分钟）",
+            Title = "工时（小时）",
             Minimum = 0,
             AxislineColor = ToOxy(t.ChartAxisLine),
             TextColor = ToOxy(t.ChartLegendFg),

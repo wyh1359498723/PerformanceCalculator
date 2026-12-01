@@ -4,7 +4,7 @@ namespace PerformanceCalculator2;
 
 public static class PerformanceMetrics
 {
-    /// <summary>实际工时（分）低于此阈值时，不计算 OEE，视为无效。</summary>
+    /// <summary>实际工时（小时）低于此阈值时，不计算 OEE，视为无效。</summary>
     public const double MinActualMinutesForOee = 1e-3;
 }
 
@@ -123,8 +123,8 @@ public static class PerformanceAggregator
         return list.Sum(x => x.TestTimeMinutes) / people;
     }
 
-    public static string FormatMinutes(double minutes) =>
-        minutes.ToString("0.##", CultureInfo.CurrentCulture);
+    public static string FormatHours(double hours) =>
+        hours.ToString("0.##", CultureInfo.CurrentCulture);
 
     public static string FormatPercent(double ratio) =>
         (ratio * 100).ToString("0.##", CultureInfo.CurrentCulture) + "%";

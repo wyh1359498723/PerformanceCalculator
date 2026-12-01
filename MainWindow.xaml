@@ -142,7 +142,8 @@
     </Style>
   </Window.Resources>
   <shell:WindowChrome.WindowChrome>
-    <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0"/>
+    <!-- 使用系统原生标题栏命中区域，整条顶部空白、图标和标题都可稳定拖动。 -->
+    <shell:WindowChrome CaptionHeight="62" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0"/>
   </shell:WindowChrome.WindowChrome>
   <Window.Triggers>
     <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -192,8 +193,7 @@
               <ColumnDefinition Width="Auto"/>
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
-                        MouseLeftButtonDown="PanelTop_MouseLeftButtonDown">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
               <Viewbox Width="34" Height="34" Margin="0,0,12,0">
                 <Grid Width="28" Height="28">
                   <Rectangle Width="5" Height="11" Fill="#31a8ef" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
@@ -207,7 +207,8 @@
               </StackPanel>
               <Border x:Name="BadgeLine" Visibility="Collapsed"><TextBlock x:Name="LblBadge"/></Border>
             </StackPanel>
-            <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+            <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0"
+                       shell:WindowChrome.IsHitTestVisibleInChrome="True">
               <Button x:Name="BtnExportOperatorChart" Style="{StaticResource DashboardHeaderButton}" MinWidth="126" Height="38" Margin="0,0,10,0"
                       Click="BtnExportOperatorChart_Click">
                 <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D2;" FontSize="15" Margin="0,0,8,0"/><TextBlock Text="导出操作员图"/></StackPanel>
@@ -225,7 +226,8 @@
                 <StackPanel Orientation="Horizontal"><TextBlock Text="▰" FontSize="14" Margin="0,0,8,0"/><TextBlock Text="选择 Excel"/></StackPanel>
               </Button>
             </WrapPanel>
-            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="4,-8,0,0">
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="4,-8,0,0"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True">
               <Button Style="{StaticResource WindowControlButton}" Content="—" Click="BtnWindowMinimize_Click"/>
               <Button Style="{StaticResource WindowControlButton}" Content="□" Click="BtnWindowMaximize_Click"/>
               <Button x:Name="BtnWindowClose" Style="{StaticResource WindowControlButton}" Content="×" FontSize="16" Click="BtnWindowClose_Click"/>
@@ -279,7 +281,7 @@
               <TextBlock Grid.Column="0" FontFamily="Segoe MDL2 Assets" Text="&#xE121;" Foreground="#a9ddf9" FontSize="42" VerticalAlignment="Center"/>
               <StackPanel Grid.Column="1" VerticalAlignment="Center">
                 <TextBlock x:Name="KpiCaptionEffective" Text="总有效工时" FontSize="14"/>
-                <StackPanel Orientation="Horizontal"><TextBlock x:Name="LblKpiEffective" Text="—" Margin="0,2,8,0" FontSize="27" FontWeight="SemiBold"/><TextBlock Text="分钟" Foreground="#bdd4e5" VerticalAlignment="Bottom" Margin="0,0,0,5"/></StackPanel>
+                <StackPanel Orientation="Horizontal"><TextBlock x:Name="LblKpiEffective" Text="—" Margin="0,2,8,0" FontSize="27" FontWeight="SemiBold"/><TextBlock Text="小时" Foreground="#bdd4e5" VerticalAlignment="Bottom" Margin="0,0,0,5"/></StackPanel>
               </StackPanel>
             </Grid>
           </Border>
@@ -289,7 +291,7 @@
               <TextBlock Grid.Column="0" FontFamily="Segoe MDL2 Assets" Text="&#xE713;" Foreground="#a9ddf9" FontSize="42" VerticalAlignment="Center"/>
               <StackPanel Grid.Column="1" VerticalAlignment="Center">
                 <TextBlock x:Name="KpiCaptionActual" Text="总实际工时" FontSize="14"/>
-                <StackPanel Orientation="Horizontal"><TextBlock x:Name="LblKpiActual" Text="—" Margin="0,2,8,0" FontSize="27" FontWeight="SemiBold"/><TextBlock Text="分钟" Foreground="#bdd4e5" VerticalAlignment="Bottom" Margin="0,0,0,5"/></StackPanel>
+                <StackPanel Orientation="Horizontal"><TextBlock x:Name="LblKpiActual" Text="—" Margin="0,2,8,0" FontSize="27" FontWeight="SemiBold"/><TextBlock Text="小时" Foreground="#bdd4e5" VerticalAlignment="Bottom" Margin="0,0,0,5"/></StackPanel>
               </StackPanel>
             </Grid>
           </Border>

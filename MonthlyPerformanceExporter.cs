@@ -16,14 +16,14 @@ public static class MonthlyPerformanceExporter
 
         ws.Cell(2, 1).Value = "月份";
         ws.Cell(2, 2).Value = monthKey;
-        ws.Cell(3, 1).Value = "平均有效工时（分，总有效÷有记录人数）";
+        ws.Cell(3, 1).Value = "平均有效工时（小时，总有效÷有记录人数）";
         ws.Cell(3, 2).Value = avgEffectivePerOperator;
         ws.Cell(3, 2).Style.NumberFormat.Format = "0.##";
         ws.Cell(4, 1).Value = "操作员人数";
         ws.Cell(4, 2).Value = operators.Count;
 
         const int headerRow = 6;
-        string[] headers = ["操作员", "有效工时(分)", "实际工时(分)", "OEE", "产出贡献占比"];
+        string[] headers = ["操作员", "有效工时(小时)", "实际工时(小时)", "OEE", "产出贡献占比"];
         for (int c = 0; c < headers.Length; c++)
         {
             var h = ws.Cell(headerRow, c + 1);
